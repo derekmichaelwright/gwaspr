@@ -18,7 +18,6 @@ gg_Marker_Pie(
   subtitle = paste(markers, collapse = "\\n"),
   ncol = NULL,
   legend.rows = 1,
-  removeHets = T,
   groupByTrait = F
 )
 }

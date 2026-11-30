@@ -32,7 +32,6 @@ gg_Marker_Pie <- function (
     subtitle = paste(markers, collapse = "\n"),
     ncol = NULL,
     legend.rows = 1,
-    removeHets = T,
     groupByTrait = F
     ) {
  #
