@@ -19,7 +19,7 @@ your myY object have been run successfully.
 
 ``` r
 
-is_Ran(folder = "GWAS_Results/", myY = read.csv("gwaspr_myY.csv"))
+is_Ran(folder = "GWAS_Results/", myY = read.csv("Data/gwaspr_myY.csv"))
 ```
 
 ------------------------------------------------------------------------
