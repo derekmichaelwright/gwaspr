@@ -79,7 +79,6 @@ mp <- gg_Marker_Pie(
   subtitle = paste(markers, collapse = "\n"),
   ncol = NULL,
   legend.rows = 1,
-  removeHets = T,
   groupByTrait = F )
 # Save
 ggsave("figures/gg_Marker_Pie_02.png", 

@@ -43,7 +43,7 @@ SNPs, stored in our object `myG`.
 ``` r
 
 # Load our genotype file in hapmap format (note: header = F)
-myG <- read.csv("gwaspr_myG_hmp.csv", header = F)
+myG <- read.csv("Data/gwaspr_myG_hmp.csv", header = F)
 ```
 
 ``` r
@@ -81,104 +81,58 @@ myG[1:10,1:11]
 myG[1:10,12:17]
 ```
 
-    ##             V12             V13            V14            V15          V16
-    ## 1           V12             V13            V14            V15          V16
-    ## 2  X3156.11_AGL CDC_Asterix_AGL CDC_Cherie_AGL CDC_Glamis_AGL CDC_Gold_AGL
-    ## 3             G               A              G              A            G
-    ## 4             G               G              G              A            G
-    ## 5             C               C              C              C            C
-    ## 6             G               G              G              G            G
-    ## 7             G               G              N              G            G
-    ## 8             T               C              N              C            T
-    ## 9             G               G              N              A            G
-    ## 10            A               A              A              A            A
-    ##                  V17
-    ## 1                V17
-    ## 2  CDC_Greenstar_AGL
-    ## 3                  A
-    ## 4                  G
-    ## 5                  A
-    ## 6                  C
-    ## 7                  A
-    ## 8                  C
-    ## 9                  G
-    ## 10                 A
+    ##             V12             V13          V14            V15            V16
+    ## 1           V12             V13          V14            V15            V16
+    ## 2  X3156.11_AGL CDC_Asterix_AGL CDC_QG.1_AGL CDC_Cherie_AGL CDC_Glamis_AGL
+    ## 3             G               A            G              G              A
+    ## 4             G               G            N              G              A
+    ## 5             C               C            N              C              C
+    ## 6             G               G            N              G              G
+    ## 7             G               G            N              N              G
+    ## 8             T               C            T              N              C
+    ## 9             G               G            G              N              A
+    ## 10            A               A            A              A              A
+    ##             V17
+    ## 1           V17
+    ## 2  CDC_Gold_AGL
+    ## 3             G
+    ## 4             G
+    ## 5             C
+    ## 6             G
+    ## 7             G
+    ## 8             T
+    ## 9             G
+    ## 10            A
 
 ## Phenotype data (myY)
 
 ``` r
 
 # Load our phenotype file
-myY <- read.csv("gwaspr_myY.csv")
+myY <- read.csv("Data/gwaspr_myY.csv")
 ```
 
 ``` r
 
-myY[1:15,]
+myY[1:15,c("myG_Name","Cot_RvY","DTF_Nepal_2017","DTF_Sask_2017")]
 ```
 
-    ##                 Name Cotyledon_Color Cotyledon_RedvsYellow DTF_Sask_2017
-    ## 1    CDC_Asterix_AGL          Yellow                     0          54.7
-    ## 2      CDC_Rosie_AGL             Red                     1          59.0
-    ## 3       X3156.11_AGL             Red                     1          60.7
-    ## 4  CDC_Greenstar_AGL          Yellow                     0          56.7
-    ## 5     CDC_Cherie_AGL             Red                     1          54.3
-    ## 6     CDC_Glamis_AGL          Yellow                     0          59.0
-    ## 7       CDC_Gold_AGL          Yellow                     0          54.0
-    ## 8       CDC_Imax_AGL             Red                     1          53.0
-    ## 9    CDC_Impower_AGL          Yellow                     0          57.0
-    ## 10      CDC_KR.1_AGL             Red                     1          57.0
-    ## 11     CDC_LeMay_AGL          Yellow                     0          55.7
-    ## 12     CDC_Maxim_AGL             Red                     1          54.3
-    ## 13      CDC_QG.1_AGL           Green                    NA          57.7
-    ## 14 CDC_Red_Rider_AGL             Red                     1          57.0
-    ## 15   CDC_Redcoat_AGL             Red                     1          57.7
-    ##    DTF_Nepal_2017
-    ## 1           128.0
-    ## 2           123.3
-    ## 3           125.3
-    ## 4           121.0
-    ## 5           125.3
-    ## 6           123.0
-    ## 7           125.3
-    ## 8           128.7
-    ## 9           123.3
-    ## 10          121.7
-    ## 11          126.7
-    ## 12          125.7
-    ## 13          126.7
-    ## 14          123.5
-    ## 15          126.7
-
-``` r
-
-myY <- myY[,-2] 
-```
-
-## Covariate data (myCV)
-
-``` r
-
-# Load our covariate file
-myCV <- read.csv("gwaspr_myCV.csv")[,c("Name","b")]
-```
-
-``` r
-
-myCV[1:10,]
-```
-
-    ##                 Name             b
-    ## 1    CDC_Asterix_AGL -1.201707e-03
-    ## 2      CDC_Rosie_AGL -1.752062e-03
-    ## 3       X3156.11_AGL -1.114926e-03
-    ## 4  CDC_Greenstar_AGL -5.607040e-05
-    ## 5     CDC_Cherie_AGL -7.040853e-04
-    ## 6     CDC_Glamis_AGL -1.234765e-03
-    ## 7       CDC_Gold_AGL -9.853332e-05
-    ## 8       CDC_Imax_AGL -1.210779e-03
-    ## 9    CDC_Impower_AGL -1.396606e-03
-    ## 10      CDC_KR.1_AGL -7.986330e-04
+    ##             myG_Name Cot_RvY DTF_Nepal_2017 DTF_Sask_2017
+    ## 1    CDC_Asterix_AGL       0          128.0          54.7
+    ## 2      CDC_Rosie_AGL       1          123.3          59.0
+    ## 3       X3156.11_AGL       1          125.3          60.7
+    ## 4  CDC_Greenstar_AGL       0          121.0          56.7
+    ## 5     CDC_Cherie_AGL       1          125.3          54.3
+    ## 6     CDC_Glamis_AGL       0          123.0          59.0
+    ## 7       CDC_Gold_AGL       0          125.3          54.0
+    ## 8       CDC_Imax_AGL       1          128.7          53.0
+    ## 9    CDC_Impower_AGL       0          123.3          57.0
+    ## 10      CDC_KR.1_AGL       1          121.7          57.0
+    ## 11     CDC_LeMay_AGL       0          126.7          55.7
+    ## 12     CDC_Maxim_AGL       1          125.7          54.3
+    ## 13      CDC_QG.1_AGL      NA          126.7          57.7
+    ## 14 CDC_Red_Rider_AGL       1          123.5          57.0
+    ## 15   CDC_Redcoat_AGL       1          126.7          57.7
 
 ------------------------------------------------------------------------
 
@@ -191,7 +145,7 @@ Run GWAS on the 3 traits `myY`
 # Run GWAS
 myGAPIT <- GAPIT( 
   # Phenotype data
-  Y = myY,
+  Y = myY[,c("myG_Name","Cot_RvY","DTF_Nepal_2017","DTF_Sask_2017")],
   # Genotype data
   G = myG, 
   # Set PCA number
@@ -199,6 +153,8 @@ myGAPIT <- GAPIT(
   # Select Models
   model = c("GLM","MLM","MLMM","FarmCPU","BLINK") )
 ```
+
+------------------------------------------------------------------------
 
 ## GWAS with covariate
 
@@ -209,15 +165,15 @@ Run GWAS on the `DTF_Sask_2017` trait with `b` as a covariate.
 # Prep data
 myY2 <- myY[,c("Name","DTF_Sask_2017")]
 # Rename the trait to be rerun with a covariate
-colnames(myY2)[2] <- "DTF_Sask_2017_b"
+colnames(myY2)[2] <- "DTF_Sask_2017_CV_b"
 # Run GWAS with a covariate
 myGAPIT <- GAPIT(
   # Phenotype data
-  Y = myY2,
+  Y = myY2[,c("myG_Name","DTF_Sask_2017_CV_b")],
   # Genotype data
   G = myG,
   # Covariate data
-  CV = myCV,
+  CV = myY[,c("myG_Name","b_coef")],
   # Set PCA number
   PCA.total = 0,
   # Select Models
